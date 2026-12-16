@@ -1,0 +1,11 @@
+# arsworkcontact-stack — Zero-Upload Browser Utilities
+
+> Offline-first client-side developer and compliance utilities powered by pure static ES modules. Zero uploads, zero servers, zero tracking.
+
+- Hub: https://arsworkcontact-stack.github.io/
+- Pro Kits & Audit Templates (Gumroad): https://arsworkcontact.gumroad.com/
+
+## Browser Workbenches
+- [Chrome Extension manifest.json Store-Rejection & Permission Justification Workbench](https://arsworkcontact-stack.github.io/20261215_cws_manifest_auditor_workbench/): Zero-upload browser workbench running 100% locally on your device.
+- [OpenAPI (openapi.json) Breaking-Change & Auth-Gap 1-Second Auditor](https://arsworkcontact-stack.github.io/20261214_openapi_breaking_auth_workbench/): Zero-upload browser workbench running 100% locally on your device.
+- [Lockfile License & Supply-Chain Audit Workbench](https://arsworkcontact-stack.github.io/20261212_oss_license_notice_workbench/): No npm install / No node_modules required — audits postinstall scripts and copyleft risks offline before execution (unlike CLI license-checker ).

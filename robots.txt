@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arsworkcontact-stack.github.io/sitemap.xml
