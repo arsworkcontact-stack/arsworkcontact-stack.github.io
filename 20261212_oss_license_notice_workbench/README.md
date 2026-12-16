@@ -7,3 +7,6 @@
 
 ## Overview
 No npm install / No node_modules required — audits postinstall scripts and copyleft risks offline before execution (unlike CLI license-checker ).
+
+## Pro Handoff & Audit Kit
+Need pre-built DD templates, review checklists, and legal handoff packs? [Get the Pro Kit on Gumroad](https://arsworkcontact.gumroad.com/)

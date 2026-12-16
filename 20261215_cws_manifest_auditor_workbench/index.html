@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrome Extension manifest.json Store-Rejection &amp; Permission Justification Workbench</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="workbench">
+    <header class="header">
+      <h1>Chrome Extension manifest.json Auditor</h1>
+      <p>1-second local MV3 compliance check, over-permission review, and Chrome Web Store Privacy tab justification draft.</p>
+      <div class="scope-note">
+        100% browser-local: your manifest.json is never uploaded to any server. Static manifest auditing cannot verify whether runtime code in content_scripts or service_worker matches declared permissions—always confirm code behavior before submitting to the Chrome Web Store.
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="input-heading">
+      <div class="panel-header">
+        <h2 id="input-heading">1. Paste or Load manifest.json</h2>
+        <div class="toolbar">
+          <label class="file-label" for="manifest-file">Load manifest.json</label>
+          <input id="manifest-file" type="file" accept=".json,application/json">
+          <button id="btn-load-sample" type="button">Load Sample</button>
+          <button id="btn-clear" type="button">Clear</button>
+        </div>
+      </div>
+      <textarea
+        id="manifest-input"
+        aria-label="Chrome extension manifest.json input"
+        placeholder="Paste your Chrome extension manifest.json here..."
+        spellcheck="false"
+      ></textarea>
+      <div id="status-banner" class="status-bar" role="status" aria-live="polite"></div>
+      <div id="manifest-meta" class="meta-line"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="findings-heading">
+      <div class="panel-header">
+        <h2 id="findings-heading">2. MV3 &amp; Store-Rejection Audit Findings</h2>
+        <div class="toolbar">
+          <button id="btn-download-csv" type="button" class="primary" disabled>Download CSV</button>
+          <button id="btn-copy-tsv" type="button" disabled>Copy TSV</button>
+        </div>
+      </div>
+      <div id="export-disabled-reason" class="export-reason"></div>
+      <div id="findings-empty" class="empty-state" hidden></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Key / Permission</th>
+              <th>Category</th>
+              <th>Risk</th>
+              <th>Least-Privilege Alternative</th>
+              <th>Justification Draft</th>
+            </tr>
+          </thead>
+          <tbody id="findings-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="preview-heading">
+      <div class="panel-header">
+        <h2 id="preview-heading">3. Chrome Web Store Privacy Tab — Justification Preview (Top 5)</h2>
+        <div class="toolbar">
+          <button id="btn-copy-preview" type="button" disabled>Copy Top-5 Draft</button>
+        </div>
+      </div>
+      <p id="preview-count" class="muted-line"></p>
+      <textarea
+        id="preview-output"
+        aria-label="Chrome Web Store permission justification preview"
+        readonly
+        spellcheck="false"
+      ></textarea>
+    </section>
+  </main>
+
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

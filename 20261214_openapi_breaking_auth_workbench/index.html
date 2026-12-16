@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenAPI (openapi.json) Breaking-Change &amp; Auth-Gap 1-Second Auditor</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="workbench">
+    <header class="header">
+      <h1>OpenAPI Breaking-Change &amp; Auth-Gap Auditor</h1>
+      <p>1-second local audit for unpublished openapi.json files: detect auth overrides (security: []), V1-to-V2 breaking diffs, and generate PR-ready BREAKING_CHANGES_DRAFT.md.</p>
+      <div class="scope-note">
+        100% browser-local: your OpenAPI specs are parsed in-memory and never uploaded. JSON only — if you have openapi.yaml, convert in 1 line via: npx -y js-yaml openapi.yaml &gt; openapi.json
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="input-heading">
+      <div class="panel-header">
+        <h2 id="input-heading">1. Paste or Load OpenAPI JSON</h2>
+        <div class="toolbar">
+          <button id="btn-load-sample" type="button">Load Sample V1/V2</button>
+          <button id="btn-clear" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div>
+          <div class="field-label">
+            <label for="current-spec-input">Current / Candidate (V2) openapi.json</label>
+            <label class="file-label" for="current-spec-file">Upload V2 JSON</label>
+            <input id="current-spec-file" type="file" accept=".json,application/json,.yaml,.yml">
+          </div>
+          <textarea
+            id="current-spec-input"
+            aria-label="Current OpenAPI JSON input"
+            placeholder="Paste Current (V2) openapi.json here..."
+            spellcheck="false"
+          ></textarea>
+        </div>
+
+        <div>
+          <div class="field-label">
+            <label for="base-spec-input">Base (V1) openapi.json (Optional for Diff)</label>
+            <label class="file-label" for="base-spec-file">Upload V1 JSON</label>
+            <input id="base-spec-file" type="file" accept=".json,application/json,.yaml,.yml">
+          </div>
+          <textarea
+            id="base-spec-input"
+            aria-label="Base OpenAPI JSON input"
+            placeholder="Optional: paste Base (V1) openapi.json to detect breaking changes..."
+            spellcheck="false"
+          ></textarea>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-bar" role="status" aria-live="polite"></div>
+      <div id="yaml-hint-box" class="yaml-hint" hidden></div>
+      <div id="spec-meta" class="meta-line"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="findings-heading">
+      <div class="panel-header">
+        <h2 id="findings-heading">2. Auth-Gap &amp; Breaking-Change Findings</h2>
+        <div class="toolbar">
+          <button id="btn-download-csv" type="button" class="primary" disabled>Download CSV</button>
+          <button id="btn-copy-tsv" type="button" disabled>Copy TSV</button>
+        </div>
+      </div>
+      <div id="export-disabled-reason" class="export-reason"></div>
+      <div id="findings-empty" class="empty-state" hidden></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Endpoint</th>
+              <th>Rule</th>
+              <th>Severity</th>
+              <th>Impact</th>
+              <th>Remediation</th>
+            </tr>
+          </thead>
+          <tbody id="findings-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="draft-heading">
+      <div class="panel-header">
+        <h2 id="draft-heading">3. PR-Ready BREAKING_CHANGES_DRAFT.md (Top 5 Preview)</h2>
+        <div class="toolbar">
+          <button id="btn-copy-draft" type="button" disabled>Copy PR Draft</button>
+        </div>
+      </div>
+      <p id="draft-count" class="muted-line"></p>
+      <textarea
+        id="draft-output"
+        aria-label="PR breaking changes markdown preview"
+        readonly
+        spellcheck="false"
+      ></textarea>
+    </section>
+  </main>
+
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>
