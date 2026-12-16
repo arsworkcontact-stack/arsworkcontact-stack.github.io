@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lockfile License &amp; Supply-Chain Audit Workbench</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="workbench">
+    <header class="wb-header">
+      <h1>Lockfile License &amp; Supply-Chain Audit Workbench</h1>
+      <p class="wb-subtitle">
+        No <code>npm install</code> / No <code>node_modules</code> required — audits <code>postinstall</code> scripts and copyleft risks offline before execution (unlike CLI <code>license-checker</code>).
+      </p>
+      <div class="wb-notice" role="note">
+        <strong>Scope &amp; Zero-Trust Boundary:</strong>
+        Audits npm <code>package-lock.json</code> (lockfileVersion 2/3) and <code>package.json</code> locally via <code>JSON.parse</code>. Unsupported formats (<code>pnpm-lock.yaml</code>, <code>yarn.lock</code>, <code>bun.lock</code>) are explicitly identified rather than misparsed. All package metadata is treated as untrusted input (<code>textContent</code> only; non-<code>http/https</code> URIs blocked). Verify actual <code>LICENSE</code> files before final legal sign-off.
+      </div>
+    </header>
+
+    <section class="wb-section" aria-labelledby="compare-heading">
+      <div class="section-head">
+        <h2 id="compare-heading">Pre-Install Safety Boundary vs. CLI <code>license-checker</code></h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>This Workbench (Offline Single HTML)</th>
+              <th>CLI <code>license-checker</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Requires <code>npm install</code> / <code>node_modules</code></td>
+              <td>No — reads <code>package-lock.json</code> directly</td>
+              <td>Yes — requires installed <code>node_modules</code></td>
+            </tr>
+            <tr>
+              <td>Pre-install <code>hasInstallScript</code> detection</td>
+              <td>Yes — flags lifecycle scripts before execution</td>
+              <td>No — scripts already ran during install</td>
+            </tr>
+            <tr>
+              <td>Network upload of private repo metadata</td>
+              <td>None (100% local browser execution)</td>
+              <td>None (local CLI)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wb-section" aria-labelledby="input-heading">
+      <div class="section-head">
+        <h2 id="input-heading">1. Drop or Paste Lockfile JSON</h2>
+        <div class="action-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="includeDevToggle">
+            <span>Include <code>devDependencies</code></span>
+          </label>
+          <button type="button" id="loadSampleBtn" class="btn btn-secondary">Load Sample Lockfile</button>
+          <button type="button" id="clearAllBtn" class="btn btn-secondary">Clear All</button>
+        </div>
+      </div>
+
+      <div id="dropZone" class="drop-zone" tabindex="0" role="region" aria-label="Drop package-lock.json or package.json">
+        <label for="fileInput" class="file-label">
+          Drop <code>package-lock.json</code> (v2/v3) or <code>package.json</code> here, or click to select
+        </label>
+        <input type="file" id="fileInput" accept=".json,.yaml,.yml,.lock,.txt,application/json,text/plain" hidden>
+        <p class="drop-hint">All parsing runs locally via <code>JSON.parse</code>. No dependency names or private registry URLs leave your device.</p>
+      </div>
+
+      <label for="jsonInput" class="sr-only">Lockfile JSON input</label>
+      <textarea
+        id="jsonInput"
+        class="json-textarea"
+        rows="7"
+        spellcheck="false"
+        placeholder='{"name":"my-app","lockfileVersion":3,"packages":{"":{"name":"my-app"},"node_modules/example":{"version":"1.0.0","license":"MIT"}}}'
+      ></textarea>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button type="button" id="auditBtn" class="btn btn-primary">Run Audit</button>
+          <span id="statusMessage" class="status-msg" role="status" aria-live="polite"></span>
+        </div>
+        <div class="toolbar-right">
+          <button type="button" id="downloadCsvBtn" class="btn btn-primary" disabled>Download Audit CSV</button>
+          <button type="button" id="copyTsvBtn" class="btn btn-secondary" disabled>Copy Audit TSV</button>
+        </div>
+      </div>
+      <p id="exportReason" class="export-reason" role="status" aria-live="polite"></p>
+      <div id="errorBox" class="error-box" role="alert" hidden></div>
+    </section>
+
+    <section class="wb-section" aria-labelledby="results-heading">
+      <div class="section-head">
+        <h2 id="results-heading">2. License &amp; Supply-Chain Audit Results</h2>
+        <span id="summaryLine" class="summary-inline">Awaiting lockfile input (0 packages)</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="resultTable">
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Version</th>
+              <th>Scope</th>
+              <th>License (Raw)</th>
+              <th>Risk Category</th>
+              <th>Install Script / Metadata</th>
+              <th>Action Note</th>
+            </tr>
+          </thead>
+          <tbody id="resultTbody">
+            <tr class="empty-row">
+              <td colspan="7">Drop or paste a lockfile JSON above to inspect license, install-script, and metadata risks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wb-section" id="noticesSection" aria-labelledby="notices-heading" hidden>
+      <div class="section-head">
+        <h2 id="notices-heading">3. THIRD-PARTY-NOTICES.txt Preview (First 5 Entries)</h2>
+        <span id="noticesMeta" class="summary-inline"></span>
+      </div>
+      <pre id="noticesPreview" class="notices-pre"></pre>
+    </section>
+  </main>
+
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>
