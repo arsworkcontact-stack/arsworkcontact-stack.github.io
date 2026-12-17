@@ -9,4 +9,4 @@
 Zero-upload browser workbench running 100% locally on your device.
 
 ## Pro Handoff & Audit Kit
-Need pre-built DD templates, review checklists, and legal handoff packs? [Get the Pro Kit on Gumroad](https://arsworkcontact.gumroad.com/)
+Need pre-built DD templates, review checklists, and legal handoff packs? [Get the Pro Kit on Gumroad](https://arsworkcontact.gumroad.com/l/noqigd)

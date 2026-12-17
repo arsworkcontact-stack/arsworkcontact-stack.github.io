@@ -3,7 +3,7 @@
 > Offline-first client-side developer and compliance utilities powered by pure static ES modules. Zero uploads, zero servers, zero tracking.
 
 - Hub: https://arsworkcontact-stack.github.io/
-- Pro Kits & Audit Templates (Gumroad): https://arsworkcontact.gumroad.com/
+- Pro Kits & Audit Templates (Gumroad): https://arsworkcontact.gumroad.com/l/noqigd
 
 ## Browser Workbenches
 - [Chrome Extension manifest.json Store-Rejection & Permission Justification Workbench](https://arsworkcontact-stack.github.io/20261215_cws_manifest_auditor_workbench/): Zero-upload browser workbench running 100% locally on your device.
